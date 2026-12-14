@@ -1,0 +1,18 @@
+#compdef agent-history
+
+_agent_history() {
+  _arguments -s \
+    '(--agent)--agent[Initial agent filter]:agent:(all codex claude)' \
+    '(--home)--home[Initial home filter]:home:' \
+    '(--auto)--auto[Auto-discover ~/.codex* and ~/.claude* homes]' \
+    '(--config)--config[Path to config.toml]:config file:_files' \
+    '*--codex-home[Add Codex home (\[NAME=\]PATH)]:codex home:_directories' \
+    '*--claude-home[Add Claude config dir (\[NAME=\]PATH)]:claude home:_directories' \
+    '(--include-archived)--include-archived[Include archived Codex threads]' \
+    '(-q --query)'{-q,--query}'[Initial fuzzy search query]:query:' \
+    '(--version)--version[Show version]' \
+    '(-h --help)'{-h,--help}'[Show help]' \
+    '1:agent scope:(all codex claude)'
+}
+
+_agent_history "$@"
